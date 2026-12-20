@@ -1,0 +1,5 @@
+# Copy this file to local.properties and fill in your values.
+# NEVER commit local.properties or any service_role key!
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
+GOOGLE_WEB_CLIENT_ID=
