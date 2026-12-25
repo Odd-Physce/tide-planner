@@ -1,0 +1,98 @@
+{
+  "app_name": "PaperWeek",
+  "personality": "Minimal Digital Weekly Planner",
+  "personality_one_liner": "A calm, uncluttered digital weekly planner with pure light/AMOLED dark neutrality and one restrained cobalt blue accent.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#111111",
+    "surfaceSecondary": "#F5F5F5",
+    "onSurfaceSecondary": "#222222",
+    "surfaceTertiary": "#EBEBEB",
+    "onSurfaceTertiary": "#404040",
+    "surfaceInverse": "#111111",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#2457F5",
+    "brandPrimary": "#2457F5",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#2457F5",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#EBF0FF",
+    "onBrandTertiary": "#1A42C4",
+    "accentText": "#2457F5",
+    "success": "#1F7A4C",
+    "onSuccess": "#FFFFFF",
+    "warning": "#B45309",
+    "onWarning": "#FFFFFF",
+    "error": "#C62828",
+    "onError": "#FFFFFF",
+    "info": "#2457F5",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5E5",
+    "borderStrong": "#BDBDBD",
+    "divider": "#E5E5E5",
+    "muted": "#666666",
+    "onBrand": "#FFFFFF"
+  },
+  "dark_color": {
+    "surface": "#000000",
+    "onSurface": "#FFFFFF",
+    "surfaceSecondary": "#141414",
+    "onSurfaceSecondary": "#E8E8E8",
+    "surfaceTertiary": "#1F1F1F",
+    "onSurfaceTertiary": "#CCCCCC",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#000000",
+    "brandPrimary": "#2457F5",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#6E94FF",
+    "brandTertiary": "#131F42",
+    "onBrandTertiary": "#A8C0FF",
+    "accentText": "#7EA0FF",
+    "border": "#262626",
+    "borderStrong": "#4A4A4A",
+    "divider": "#262626",
+    "muted": "#9A9A9A"
+  },
+  "typography": {
+    "displayFontFamily": "Georgia / Android serif",
+    "textFontFamily": "System sans-serif",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Maintain calm editorial breathing room with 20pt horizontal padding and hairline dividers.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 8,
+    "md": 10,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "stack_only",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use pure solid light (#FFFFFF) and AMOLED dark (#000000) surfaces",
+      "Rely on subtle hairline dividers (#E5E5E5 / #262626)"
+    ],
+    "dont's": [
+      "No dynamic wallpaper colors",
+      "No gradients or heavy shadows",
+      "No beige, brown, or warm gray surfaces"
+    ]
+  }
+}
