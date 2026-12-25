@@ -3,6 +3,8 @@ import * as Notifications from "expo-notifications";
 import { AndroidImportance } from "expo-notifications";
 import { Platform } from "react-native";
 
+import { APP_DISPLAY_NAME } from "@/src/config/app";
+import { suppressNextResumeAnimation } from "./resumeGuard";
 import type { Task } from "./types";
 
 let configured = false;
@@ -84,6 +86,7 @@ export async function requestNotificationAccess(): Promise<NotificationPermissio
     if (!current.canAskAgain) {
       return { granted: false, canAskAgain: false, unsupported: false };
     }
+    suppressNextResumeAnimation();
     const requested = await Notifications.requestPermissionsAsync();
     return {
       granted: requested.granted,
@@ -107,7 +110,7 @@ export async function scheduleTaskReminder(task: Task): Promise<string | undefin
   try {
     return await Notifications.scheduleNotificationAsync({
       content: {
-        title: "PaperWeek",
+        title: APP_DISPLAY_NAME,
         body: task.title,
         data: { taskId: task.id, date: task.date },
       },

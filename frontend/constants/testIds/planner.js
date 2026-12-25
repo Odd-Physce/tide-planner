@@ -67,5 +67,6 @@ export const SETTINGS = {
   weekStartOption: (label) => `settings-week-start-${label.toLowerCase()}`,
   notificationsRow: "settings-notifications",
   openSystemSettings: "settings-open-system-settings",
+  replayMotionToggle: "settings-replay-motion",
   version: "settings-version",
 };

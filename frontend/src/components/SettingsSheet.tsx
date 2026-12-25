@@ -1,12 +1,16 @@
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
+import { useEffect, useState } from "react";
 import { Linking, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SETTINGS } from "@/constants/testIds";
+import { APP_DISPLAY_NAME } from "@/src/config/app";
+import { BRAND_MOTION } from "@/src/config/brand";
 import type { NotificationPermissionState } from "@/src/planner/notifications";
 import type { ThemePreference } from "@/src/theme";
 import { fonts, makeStyles, useTheme, useThemeSettings } from "@/src/theme";
+import { storage } from "@/src/utils/storage";
 
 type Props = {
   visible: boolean;
@@ -29,6 +33,31 @@ export function SettingsSheet({
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { preference, setPreference } = useThemeSettings();
+  const [replayOnResume, setReplayOnResume] = useState<boolean>(
+    BRAND_MOTION.defaultReplayOnResume,
+  );
+
+  useEffect(() => {
+    if (!visible) return;
+    let active = true;
+    void storage
+      .getItem<boolean>(
+        BRAND_MOTION.replayOnResumeStorageKey,
+        BRAND_MOTION.defaultReplayOnResume,
+      )
+      .then((saved) => {
+        if (active && typeof saved === "boolean") setReplayOnResume(saved);
+      });
+    return () => {
+      active = false;
+    };
+  }, [visible]);
+
+  const toggleReplayOnResume = () => {
+    const next = !replayOnResume;
+    setReplayOnResume(next);
+    void storage.setItem(BRAND_MOTION.replayOnResumeStorageKey, next);
+  };
 
   const options: { value: ThemePreference; label: string }[] = [
     { value: "light", label: "Light" },
@@ -177,8 +206,36 @@ export function SettingsSheet({
             </Pressable>
           ) : null}
 
+          <Pressable
+            testID={SETTINGS.replayMotionToggle}
+            onPress={toggleReplayOnResume}
+            accessibilityRole="switch"
+            accessibilityLabel="Replay opening sequence on app resume"
+            accessibilityState={{ checked: replayOnResume }}
+            style={({ pressed }) => [styles.settingRow, pressed && styles.pressed]}
+          >
+            <View style={styles.settingIcon}>
+              <Ionicons
+                name="sparkles-outline"
+                size={18}
+                color={colors.onSurfaceSecondary}
+              />
+            </View>
+            <View style={styles.settingCopy}>
+              <Text style={styles.settingTitle}>Opening motion on resume</Text>
+              <Text style={styles.settingCaption}>
+                {replayOnResume ? "Replays after leaving the app" : "Cold launch only"}
+              </Text>
+            </View>
+            <Ionicons
+              name={replayOnResume ? "checkmark-circle" : "ellipse-outline"}
+              size={19}
+              color={replayOnResume ? colors.accentText : colors.muted}
+            />
+          </Pressable>
+
           <Text testID={SETTINGS.version} style={styles.footer}>
-            PaperWeek {appVersion} · Stored privately on this device.
+            {APP_DISPLAY_NAME} {appVersion} · Stored privately on this device.
           </Text>
         </View>
       </View>

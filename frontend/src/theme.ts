@@ -91,6 +91,7 @@ type ThemeContextValue = {
   scheme: ColorScheme;
   preference: ThemePreference;
   colors: ThemeColors;
+  ready: boolean;
   setPreference: (preference: ThemePreference) => void;
 };
 
@@ -98,6 +99,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   scheme: defaultScheme,
   preference: defaultPreference,
   colors: light,
+  ready: false,
   setPreference: () => undefined,
 });
 
@@ -108,13 +110,19 @@ export function setColorScheme(scheme: ColorScheme | null) {
 export function ThemeProvider({ children }: PropsWithChildren) {
   const system = useColorScheme();
   const [preference, setPreferenceState] = useState<ThemePreference>(defaultPreference);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    void storage.getItem<string>("paperweek_theme", defaultPreference).then((saved) => {
-      if (saved === "light" || saved === "dark" || saved === "system") {
-        setPreferenceState(saved);
-      }
-    });
+    void storage
+      .getItem<string>("paperweek_theme", defaultPreference)
+      .then((saved) => {
+        if (saved === "light" || saved === "dark" || saved === "system") {
+          setPreferenceState(saved);
+        }
+      })
+      .finally(() => {
+        setReady(true);
+      });
   }, []);
 
   const scheme: ColorScheme =
@@ -134,9 +142,10 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       scheme,
       preference,
       colors: themes[scheme],
+      ready,
       setPreference,
     }),
-    [preference, scheme],
+    [preference, ready, scheme],
   );
 
   return createElement(ThemeContext.Provider, { value }, children);

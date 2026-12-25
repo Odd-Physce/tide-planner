@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 
 import { PLANNER } from "@/constants/testIds";
+import { APP_DISPLAY_NAME } from "@/src/config/app";
 import { fonts, makeStyles, useTheme } from "@/src/theme";
 
 type Props = {
@@ -36,7 +37,7 @@ export function PlannerHeader({
     <View testID={PLANNER.header} style={styles.container}>
       <View style={styles.topLine}>
         <View style={styles.brandBlock}>
-          <Text style={styles.eyebrow}>PAPERWEEK</Text>
+          <Text style={styles.eyebrow}>{APP_DISPLAY_NAME.toUpperCase()}</Text>
           <Pressable
             onPress={onOpenCalendar}
             testID={PLANNER.monthTrigger}
